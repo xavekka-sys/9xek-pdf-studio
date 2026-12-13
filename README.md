@@ -13,7 +13,7 @@ A PDF editor that runs entirely on your own computer. It comes in two forms buil
 The exe and the single HTML file are on the [Releases page](https://github.com/xavekka-sys/9xek-pdf-studio/releases). They are built by GitHub Actions from the source at the release tag and tested on that machine (see `.github/workflows/release.yml`), not uploaded by hand.
 
 - The exe is not code-signed, so Windows SmartScreen will warn about an unknown publisher.
-- The checks described below were run on the author's copy built from the same source. The release notes say which checks ran on the build machine.
+- Most checks described below were run on the author's copy built from the same source. The build machine runs the app's self-test and the Windows app test on the files it publishes; the release notes say how that went.
 
 Nothing is uploaded: files are read, changed and saved inside the browser engine on your machine. The only time the app goes online is if you pick an OCR language other than English (its data is downloaded once from the public Tesseract data server).
 
@@ -86,6 +86,7 @@ All of this was run on Windows 11 on 13 December 2026.
 | Windows app, published exe (`tests/host-test.js`): open a file from the command line, render, save back to the same file, refuse files the user did not pick, list and embed a system font, OCR, make a digital ID, sign, write the signed file | 15 of 15 passed |
 | Single HTML file opened from disk (`file://`) in headless Edge, built-in self-test: edit, save, read back, password, OCR, ZIP, certificate signature, fast web view | 7 of 7 passed |
 | By hand with mouse and keyboard in a browser: drawing, typing and moving text, highlighting selected text, form filling, typed signature, stamp, page organiser, comments panel, light/dark theme | worked |
+| Release build 1.1.0 on GitHub's own Windows machine (a second computer, WebView2 runtime 158): the two downloadable files, built there from the source | single HTML file 7 of 7, Windows app 15 of 15 |
 
 Certificate signatures (version 1.1, same day):
 
@@ -101,7 +102,7 @@ Certificate signatures (version 1.1, same day):
 
 17 of the 20 signatures in the suite's files were made by the app and 3 by pyHanko. All test certificates are throw-away identities in `samples/certs` (made by `tools/make-certs.sh`); none is issued by a real authority.
 
-Not tested: Firefox and Safari; opening the results in Adobe Acrobat or Microsoft Office themselves; the native Open and Save dialogs being clicked by a person (the code path behind them was tested); an actual printout (the page images are prepared and the print dialog is called, checked with a stand-in); drag-and-drop of files and of pages with a real mouse; drawn and photographed signatures; OCR languages other than English; very large files; the exe on a second computer.
+Not tested: Firefox and Safari; opening the results in Adobe Acrobat or Microsoft Office themselves; the native Open and Save dialogs being clicked by a person (the code path behind them was tested); an actual printout (the page images are prepared and the print dialog is called, checked with a stand-in); drag-and-drop of files and of pages with a real mouse; drawn and photographed signatures; OCR languages other than English; very large files; the exe on a Windows 10 PC or one without the WebView2 runtime.
 
 Not tested for certificate signatures: how Adobe Acrobat or Reader displays and validates them (no copy was available here; OpenSSL, pyHanko, Windows and MuPDF stood in); a digital ID issued by a real certificate authority; a `.pfx` exported from the Windows certificate store (the same file formats were tested, written by OpenSSL); other elliptic curves than P-256, P-384 and P-521 (they are refused with a message); choosing the `.pfx` through the native file dialog (the code behind it ran with a stand-in); importing an ID made by the app into Windows or Acrobat (OpenSSL opened it).
 
