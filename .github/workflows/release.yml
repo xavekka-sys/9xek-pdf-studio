@@ -1,0 +1,81 @@
+# Builds both editions from this repository's source on GitHub's own Windows machine,
+# tests them there, and attaches them to a release, so the downloads can be traced to the code.
+name: Release build
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Fetch the libraries
+        run: |
+          npm ci
+          npm run vendor
+
+      - name: Build the single HTML file
+        run: npm run single
+
+      - name: Build the Windows app
+        run: dotnet publish host/PdfStudio.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o out
+
+      - name: Collect the two files
+        shell: pwsh
+        run: |
+          Copy-Item out\9XEK.PDFStudio.exe dist\9XEK-PDF-Studio.exe
+          Get-ChildItem dist | Format-Table Name, Length
+
+      # The built-in self-test: edit, save, read back, password, OCR, ZIP, certificate signature, fast web view.
+      - name: Test the single HTML file (opened from disk in headless Edge)
+        run: node tools/headless-check.mjs dist/9XEK-PDF-Studio.html 300
+
+      # Opens a sample from the command line, saves, refuses files it was not given, signs. Needs the WebView2 runtime.
+      - name: Test the Windows app
+        id: apptest
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $rt = Get-ItemProperty 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}' -ErrorAction SilentlyContinue
+          "WebView2 runtime on this machine: " + $(if ($rt) { $rt.pv } else { 'not found' })
+          Copy-Item samples\sample.pdf host-test.pdf
+          $a = @("$PWD\host-test.pdf", '--hidden', '--test-script', "$PWD\tests\host-test.js", '--out', "$PWD\host-test.txt")
+          $p = Start-Process -FilePath dist\9XEK-PDF-Studio.exe -ArgumentList $a -PassThru
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); throw 'The app did not finish its test within 5 minutes' }
+          if (-not (Test-Path host-test.txt)) { throw 'The app wrote no test result' }
+          Get-Content host-test.txt
+          if (Select-String -Path host-test.txt -Pattern '^FAIL' -Quiet) { throw 'The Windows app test reported a failure' }
+
+      - name: Publish the release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APPTEST: ${{ steps.apptest.outcome }}
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $app = if ($env:APPTEST -eq 'success') { 'The Windows app also passed its own test there (open, save, refuse files it was not given, sign).' } else { 'The test of the Windows app did NOT complete on the build machine, so that file is untested in this build.' }
+          @"
+          Built automatically by GitHub Actions from the source at this tag, not uploaded by hand.
+
+          - **9XEK-PDF-Studio.exe**: Windows 10 or 11 (64-bit). No installation and no .NET needed. Uses the WebView2 runtime that is part of Windows 11 and of most Windows 10 PCs. The file is not code-signed, so Windows SmartScreen will warn about an unknown publisher.
+          - **9XEK-PDF-Studio.html**: the whole app in one file. Open it in Edge or Chrome; it works offline.
+
+          On the build machine the single HTML file passed its built-in self-test. $app
+
+          Read the README for what the app does, what was tested and what was not.
+          "@ -replace '(?m)^          ', '' | Set-Content notes.md -Encoding utf8
+          gh release create $tag dist/9XEK-PDF-Studio.exe dist/9XEK-PDF-Studio.html --title "9XEK PDF Studio $tag" --notes-file notes.md

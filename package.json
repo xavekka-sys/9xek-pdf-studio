@@ -1,0 +1,23 @@
+{
+  "name": "9xek-pdf-studio",
+  "version": "1.1.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "9XEK PDF Studio - PDF editor (web app + Windows exe)",
+  "license": "MIT",
+  "scripts": {
+    "vendor": "node tools/vendor.js",
+    "single": "node tools/build-single.js"
+  },
+  "devDependencies": {
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@neslinesli93/qpdf-wasm": "^0.3.1",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "jszip": "^3.10.2",
+    "node-forge": "^1.4.4",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0",
+    "tesseract.js-core": "^7.0.0"
+  }
+}

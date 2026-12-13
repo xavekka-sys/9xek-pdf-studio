@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9XEK PDF Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236d5efc'/%3E%3Cpath d='M9 6h9l6 6v14H9z' fill='%23fff'/%3E%3Cpath d='M18 6v6h6' fill='%23cfc9ff'/%3E%3Cpath d='M12 17h9M12 21h6' stroke='%236d5efc' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<!--build:css-->
+<link rel="stylesheet" href="css/app.css?v=1.1.0">
+<!--endbuild-->
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand" title="9XEK PDF Studio">
+      <span class="logo"><svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M9 6h9l6 6v14H9z" fill="#fff"/><path d="M18 6v6h6" fill="#cfc9ff"/><path d="M12 17h9M12 21h6" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <span class="brand-name"><b>9XEK</b> PDF Studio</span>
+    </div>
+    <div id="filebar"></div>
+    <div id="docname" title=""></div>
+    <div class="spacer"></div>
+    <div id="searchbox">
+      <span class="ico" data-ico="search"></span>
+      <input id="searchinput" type="search" placeholder="Find in document  (Ctrl+F)" autocomplete="off" spellcheck="false">
+      <span id="searchcount"></span>
+      <button class="ib" id="searchprev" title="Previous match (Shift+Enter)"><span data-ico="up"></span></button>
+      <button class="ib" id="searchnext" title="Next match (Enter)"><span data-ico="down"></span></button>
+    </div>
+    <div id="rightbar"></div>
+  </header>
+
+  <nav id="modes"></nav>
+  <div id="toolbar"></div>
+
+  <main id="main">
+    <aside id="sidebar">
+      <div id="sidetabs"></div>
+      <div id="sidepanel"></div>
+    </aside>
+    <section id="stage">
+      <div id="welcome"></div>
+      <div id="viewer" tabindex="0"></div>
+      <div id="organizer"></div>
+    </section>
+    <aside id="props"></aside>
+  </main>
+
+  <footer id="status">
+    <div id="statusmsg"></div>
+    <div class="spacer"></div>
+    <div id="pagenav"></div>
+    <div id="zoomnav"></div>
+  </footer>
+</div>
+
+<div id="overlays"></div>
+<div id="toasts"></div>
+<input type="file" id="filepick" hidden>
+
+<!-- the ?v= tags make browsers fetch the files again after an update: change them together with the version in js/core.js -->
+<!--build:js-->
+<script src="js/core.js?v=1.1.0"></script>
+<script src="js/icons.js?v=1.1.0"></script>
+<script src="js/doc.js?v=1.1.0"></script>
+<script src="js/view.js?v=1.1.0"></script>
+<script src="js/objects.js?v=1.1.0"></script>
+<script src="js/tools.js?v=1.1.0"></script>
+<script src="js/save.js?v=1.1.0"></script>
+<script src="js/pages.js?v=1.1.0"></script>
+<script src="js/features.js?v=1.1.0"></script>
+<script src="js/convert.js?v=1.1.0"></script>
+<script src="js/secure.js?v=1.1.0"></script>
+<script src="js/sign.js?v=1.1.0"></script>
+<script src="js/ui.js?v=1.1.0"></script>
+<!--endbuild-->
+</body>
+</html>

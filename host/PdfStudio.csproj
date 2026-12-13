@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>9XEK.PDFStudio</AssemblyName>
+    <RootNamespace>PdfStudio</RootNamespace>
+    <Version>1.1.0</Version>
+    <Product>9XEK PDF Studio</Product>
+    <Company>9XEK</Company>
+    <Copyright>Copyright (c) 2026 9XEK</Copyright>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
+  </ItemGroup>
+
+  <!-- The web app is embedded in the exe and served to the built-in browser from memory. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\index.html" LogicalName="web/index.html" />
+    <EmbeddedResource Include="..\css\**\*" LogicalName="web/css/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\js\**\*" LogicalName="web/js/%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\vendor\**\*" LogicalName="web/vendor/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

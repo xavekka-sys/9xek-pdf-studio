@@ -1,0 +1,20 @@
+# libraries: fetched with "npm install", copied into /vendor with "npm run vendor"
+node_modules/
+vendor/
+
+# build output (the ready-made exe and single HTML file are on the Releases page)
+dist/
+host/bin/
+host/obj/
+build/
+
+# test digital IDs with their private keys: made locally with tools/make-certs.sh
+samples/certs/*.pfx
+samples/certs/PASSWORD.txt
+
+# results of test runs
+sign-result.json
+sign-result-files/
+sign-parts/
+__pycache__/
+*.9xek-saving
